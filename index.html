@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bubble Bloom | Flowers Made With Love</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ÜST DUYURU BARI -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-spacer"></div>
+      <div class="top-bar-items">
+        <div class="top-bar-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <span>Ücretsiz Kargo • 1.000 TL ve üzeri siparişlerde</span>
+        </div>
+        <span class="top-bar-divider"></span>
+        <div class="top-bar-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span>Sevgiyle Hazırlanır</span>
+        </div>
+        <span class="top-bar-divider"></span>
+        <div class="top-bar-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Güvenli Ödeme</span>
+        </div>
+      </div>
+      <div class="top-bar-socials">
+        <a href="#instagram" aria-label="Instagram" onclick="showToast('Instagram sayfamız açılıyor...')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#tiktok" aria-label="TikTok" onclick="showToast('TikTok hesabımız açılıyor...')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+        </a>
+        <a href="#youtube" aria-label="YouTube" onclick="showToast('YouTube kanalımız açılıyor...')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANA HEADER & MENÜ -->
+  <header class="main-header">
+    <div class="container navbar">
+      <div class="brand-logo" onclick="navigateTo('home')">
+        <svg class="brand-monogram" viewBox="0 0 64 64" fill="none">
+          <path d="M24 10C35 10 42 14 42 21C42 26 38 29 33 30C40 31 45 35 45 42C45 50 37 54 24 54V10Z" stroke="#f3c4cd" stroke-width="2"/>
+          <circle cx="17" cy="27" r="6" stroke="#e593a3" stroke-width="1.6"/>
+          <path d="M17 33V52M17 42L12 38M17 45L22 41" stroke="#e593a3" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Bubble Bloom</span>
+          <span class="brand-tagline">FLOWERS MADE WITH LOVE.</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" id="navMenu">
+        <div class="nav-item">
+          <button class="nav-link active" data-page="home" onclick="navigateTo('home')">Ana Sayfa</button>
+        </div>
+        <div class="nav-item" id="productsDropdownItem">
+          <button class="nav-link" data-page="products" onclick="navigateTo('products')">
+            Ürünler
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dropdown-menu">
+            <button class="dropdown-item" onclick="selectCategory('all')">Tüm Koleksiyon <span>→</span></button>
+            <button class="dropdown-item" onclick="selectCategory('Gül Buketleri')">Gül Buketleri <span>→</span></button>
+            <button class="dropdown-item" onclick="selectCategory('Özel Tasarım Buketler')">Özel Tasarım Buketler <span>→</span></button>
+            <button class="dropdown-item" onclick="selectCategory('Romantik Buketler')">Romantik Buketler <span>→</span></button>
+            <button class="dropdown-item" onclick="selectCategory('Premium Kutular')">Premium Kutular <span>→</span></button>
+            <button class="dropdown-item" onclick="selectCategory('Diğer Tasarımlar')">Diğer Tasarımlar <span>→</span></button>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-link" data-page="about" onclick="navigateTo('about')">Hakkımızda</button>
+        </div>
+        <div class="nav-item">
+          <button class="nav-link" data-page="faq" onclick="navigateTo('faq')">SSS</button>
+        </div>
+        <div class="nav-item">
+          <button class="nav-link" data-page="contact" onclick="navigateTo('contact')">İletişim</button>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Ara" onclick="openSearchModal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="Hesabım" onclick="openAccountModal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="Sepetim" onclick="toggleCart(true)">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SAYFA 1: ANA SAYFA -->
+  <main id="page-home" class="page-section active">
+    <section class="hero-section">
+      <span class="hero-petal petal-1"></span>
+      <span class="hero-petal petal-2"></span>
+      <span class="hero-petal petal-3"></span>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-eyebrow">BUBBLE BLOOM</span>
+          <h1 class="hero-title">
+            <span>Çiçeklerin</span>
+            <span>En Zarif Hali</span>
+          </h1>
+          <svg class="hero-swash" viewBox="0 0 210 32" fill="none">
+            <path d="M4 22C58 14 118 15 168 25" stroke="#e593a3" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M184 15C184 10 177 8 175 13C173 18 182 25 184 27C186 25 196 18 194 13C192 8 184 10 184 15Z" stroke="#e593a3" stroke-width="1.6"/>
+          </svg>
+          <p class="hero-subtitle">
+            Özel tasarım el yapımı yapay çiçeklerimizle, sevdiklerinize kalıcı bir mutluluk hediye edin.
+          </p>
+          <button class="btn-hero" onclick="scrollToShop()">
+            <span>Alışverişe Başla</span>
+            <span class="arrow">→</span>
+          </button>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-bouquet-frame">
+            <img src="images/hero-bouquet.jpg" alt="Bubble Bloom Özel Gül Buketi" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GÜVEN ŞERİDİ -->
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div class="trust-info">
+            <h4>Ücretsiz Kargo</h4>
+            <p>(1.000 TL üzeri)</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          </div>
+          <div class="trust-info">
+            <h4>Özel Hediye Paketi</h4>
+            <p>Seçeneği</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div class="trust-info">
+            <h4>Güvenli Ödeme</h4>
+            <p>(256 Bit SSL)</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          </div>
+          <div class="trust-info">
+            <h4>7/24 Destek</h4>
+            <p>Her Zaman Yanınızda</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIKLANABİLİR ÜRÜN KATEGORİLERİ -->
+    <section class="categories-section">
+      <div class="container">
+        <div class="section-header-ornate">
+          <svg class="rose-ornament" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="9" r="5"/>
+            <path d="M12 14v8M12 18l-3-2M12 19l3-2"/>
+          </svg>
+          <div class="title-line-wrap">
+            <span class="title-line"></span>
+            <h2 class="section-title-serif">Ürün Kategorileri</h2>
+            <span class="title-line"></span>
+          </div>
+          <p class="section-subtitle-pink">Her tarza, her ana uygun çiçekler... ♡</p>
+        </div>
+
+        <div class="categories-grid">
+          <div class="category-card" onclick="selectCategory('Gül Buketleri')">
+            <img src="images/cat-gul.jpg" alt="Gül Buketleri" />
+            <div class="category-overlay">
+              <span class="category-name">Gül Buketleri</span>
+              <span class="category-arrow">→</span>
+            </div>
+          </div>
+
+          <div class="category-card" onclick="selectCategory('Özel Tasarım Buketler')">
+            <img src="images/cat-ozel.jpg" alt="Özel Tasarım Buketler" />
+            <div class="category-overlay">
+              <span class="category-name">Özel Tasarım Buketler</span>
+              <span class="category-arrow">→</span>
+            </div>
+          </div>
+
+          <div class="category-card" onclick="selectCategory('Romantik Buketler')">
+            <img src="images/cat-romantik.jpg" alt="Romantik Buketler" />
+            <div class="category-overlay">
+              <span class="category-name">Romantik Buketler</span>
+              <span class="category-arrow">→</span>
+            </div>
+          </div>
+
+          <div class="category-card" onclick="selectCategory('Premium Kutular')">
+            <img src="images/cat-kutu.jpg" alt="Premium Kutular" />
+            <div class="category-overlay">
+              <span class="category-name">Premium Kutular</span>
+              <span class="category-arrow">→</span>
+            </div>
+          </div>
+
+          <div class="category-card" onclick="selectCategory('Diğer Tasarımlar')">
+            <img src="images/cat-diger.jpg" alt="Diğer Tasarımlar" />
+            <div class="category-overlay">
+              <span class="category-name">Diğer Tasarımlar</span>
+              <span class="category-arrow">→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÖNE ÇIKAN KOLEKSİYON & ALIŞVERİŞ -->
+    <section class="products-section" id="homeShopSection">
+      <div class="container">
+        <div class="section-header-ornate">
+          <div class="title-line-wrap">
+            <span class="title-line"></span>
+            <h2 class="section-title-serif">Öne Çıkan Tasarımlar</h2>
+            <span class="title-line"></span>
+          </div>
+          <p class="section-subtitle-pink">Solmayan zarafet, el işçiliği detaylar</p>
+        </div>
+
+        <div class="filter-pills" id="homeFilterPills">
+          <button class="filter-pill active" onclick="filterHomeProducts('all', this)">Tümü</button>
+          <button class="filter-pill" onclick="filterHomeProducts('Gül Buketleri', this)">Gül Buketleri</button>
+          <button class="filter-pill" onclick="filterHomeProducts('Özel Tasarım Buketler', this)">Özel Tasarım Buketler</button>
+          <button class="filter-pill" onclick="filterHomeProducts('Romantik Buketler', this)">Romantik Buketler</button>
+          <button class="filter-pill" onclick="filterHomeProducts('Premium Kutular', this)">Premium Kutular</button>
+          <button class="filter-pill" onclick="filterHomeProducts('Diğer Tasarımlar', this)">Diğer Tasarımlar</button>
+        </div>
+
+        <div class="products-grid" id="homeProductsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SAYFA 2: ÜRÜNLER SAYFASI -->
+  <section id="page-products" class="page-section">
+    <div class="subpage-banner">
+      <div class="container">
+        <h1 id="productsPageTitle">Tüm Koleksiyonumuz</h1>
+        <p id="productsPageSubtitle">El yapımı kadife dokulu solmayan çiçek tasarımlarımızı keşfedin.</p>
+      </div>
+    </div>
+    <div class="products-section">
+      <div class="container">
+        <div class="filter-pills" id="catalogFilterPills">
+          <button class="filter-pill active" data-cat="all" onclick="renderCatalog('all')">Tümü</button>
+          <button class="filter-pill" data-cat="Gül Buketleri" onclick="renderCatalog('Gül Buketleri')">Gül Buketleri</button>
+          <button class="filter-pill" data-cat="Özel Tasarım Buketler" onclick="renderCatalog('Özel Tasarım Buketler')">Özel Tasarım Buketler</button>
+          <button class="filter-pill" data-cat="Romantik Buketler" onclick="renderCatalog('Romantik Buketler')">Romantik Buketler</button>
+          <button class="filter-pill" data-cat="Premium Kutular" onclick="renderCatalog('Premium Kutular')">Premium Kutular</button>
+          <button class="filter-pill" data-cat="Diğer Tasarımlar" onclick="renderCatalog('Diğer Tasarımlar')">Diğer Tasarımlar</button>
+        </div>
+        <div class="products-grid" id="catalogProductsGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAYFA 3: HAKKIMIZDA SAYFASI -->
+  <section id="page-about" class="page-section">
+    <div class="subpage-banner">
+      <div class="container">
+        <h1>Hakkımızda</h1>
+        <p>Sevgiyle tasarlanan, yıllarca ilk günkü zarafetini koruyan çiçekler.</p>
+      </div>
+    </div>
+    <div class="container about-grid">
+      <div class="about-img">
+        <img src="images/hero-bouquet.jpg" alt="Bubble Bloom Atölye" />
+      </div>
+      <div class="about-content">
+        <h2>Anılarınız Gibi Kalıcı Çiçekler</h2>
+        <p>
+          <strong>Bubble Bloom</strong> olarak, çiçeklerin yalnızca birkaç gün süren bir hediye değil, yaşam alanlarında yıllarca hatıra kalacak bir sanat eseri olması gerektiğine inanıyoruz.
+        </p>
+        <p>
+          Yüksek kaliteli kadife ve soft-touch dokulu yapay çiçeklerimizi butik atölyemizde tek tek elde şekillendiriyor, özel mat ambalajlar ve saten kurdelelerle buluşturuyoruz.
+        </p>
+        <button class="btn-hero" onclick="navigateTo('products')">Koleksiyonu İncele →</button>
+
+        <div class="about-stats">
+          <div class="stat-box">
+            <strong>%100</strong>
+            <span>El İşçiliği Tasarım</span>
+          </div>
+          <div class="stat-box">
+            <strong>5.000+</strong>
+            <span>Mutlu Müşteri</span>
+          </div>
+          <div class="stat-box">
+            <strong>24 Saat</strong>
+            <span>Hızlı Kargo Çıkışı</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAYFA 4: SIKÇA SORULAN SORULAR (SSS) -->
+  <section id="page-faq" class="page-section">
+    <div class="subpage-banner">
+      <div class="container">
+        <h1>Sıkça Sorulan Sorular</h1>
+        <p>Sipariş, teslimat ve ürün bakımı hakkında merak ettikleriniz.</p>
+      </div>
+    </div>
+    <div class="faq-container">
+      <div class="faq-item open">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Çiçekleriniz gerçek mi yoksa yapay mı?
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Tüm tasarımlarımız gerçek dokulu (real-touch / kadife) birinci sınıf yapay çiçeklerden el işçiliği ile üretilmektedir. Bakım veya su istemez, yıllarca solmadan formunu korur.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Hediye notu ve özel paketleme yapıyor musunuz?
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Evet! Tüm siparişleriniz Bubble Bloom logolu özel koruma kutusunda, siyah saten kurdele ve seçeceğiniz ücretsiz hediye notu kartıyla birlikte gönderilir.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Kargo süresi ve ücretsiz kargo limiti nedir?
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          1.000 TL ve üzeri tüm alışverişlerinizde kargo ücretsizdir. Siparişleriniz 1 iş günü içinde özenle paketlenerek kargoya teslim edilir.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Kişiye özel renk veya buket tasarımı yaptırabilir miyim?
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Elbette. Sağ alttaki WhatsApp hattımızdan veya İletişim sayfamızdan bize ulaşarak istediğiniz gül adedi ve renk paleti için özel sipariş oluşturabilirsiniz.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAYFA 5: İLETİŞİM SAYFASI -->
+  <section id="page-contact" class="page-section">
+    <div class="subpage-banner">
+      <div class="container">
+        <h1>İletişim</h1>
+        <p>Özel tasarım talepleriniz ve sorularınız için bizimle iletişime geçin.</p>
+      </div>
+    </div>
+    <div class="container contact-grid">
+      <div class="contact-card">
+        <h3>Bize Ulaşın</h3>
+        <p>Atölyemiz hafta içi ve Cumartesi günleri 09:00 - 20:00 saatleri arasında hizmet vermektedir.</p>
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="c-icon">📍</div>
+            <div>
+              <strong>Atölye & Showroom</strong>
+              <p style="margin:0;">Nişantaşı, Teşvikiye Cad. No: 42, Şişli / İstanbul</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="c-icon">📞</div>
+            <div>
+              <strong>Telefon & WhatsApp</strong>
+              <p style="margin:0;">+90 (555) 123 45 67</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="c-icon">✉️</div>
+            <div>
+              <strong>E-Posta</strong>
+              <p style="margin:0;">merhaba@bubblebloom.com.tr</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form-box" onsubmit="handleContactSubmit(event)">
+        <div class="form-group">
+          <label>Adınız Soyadınız</label>
+          <input type="text" class="form-control" placeholder="Örn: Elif Yılmaz" required />
+        </div>
+        <div class="form-group">
+          <label>E-Posta Adresiniz</label>
+          <input type="email" class="form-control" placeholder="ornek@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Konu</label>
+          <select class="form-control">
+            <option>Özel Buket Tasarımı</option>
+            <option>Sipariş Durumu</option>
+            <option>Kurumsal & Organizasyon</option>
+            <option>Diğer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mesajınız</label>
+          <textarea rows="4" class="form-control" placeholder="Hayalinizdeki buketi veya sorunuzu yazın..." required></textarea>
+        </div>
+        <button type="submit" class="btn-checkout">Mesajı Gönder</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo" style="margin-bottom: 14px;" onclick="navigateTo('home')">
+            <div class="brand-text">
+              <span class="brand-name" style="font-size: 26px;">Bubble Bloom</span>
+              <span class="brand-tagline">FLOWERS MADE WITH LOVE.</span>
+            </div>
+          </div>
+          <p style="font-size: 13.5px; line-height: 1.65;">
+            El yapımı, solmayan premium çiçek aranjmanlarıyla sevdiklerinize kalıcı anılar armağan edin.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Hızlı Menü</h4>
+          <ul class="footer-links">
+            <li><button onclick="navigateTo('home')">Ana Sayfa</button></li>
+            <li><button onclick="navigateTo('products')">Tüm Ürünler</button></li>
+            <li><button onclick="navigateTo('about')">Hakkımızda</button></li>
+            <li><button onclick="navigateTo('faq')">Sıkça Sorulan Sorular</button></li>
+            <li><button onclick="navigateTo('contact')">İletişim</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kategoriler</h4>
+          <ul class="footer-links">
+            <li><button onclick="selectCategory('Gül Buketleri')">Gül Buketleri</button></li>
+            <li><button onclick="selectCategory('Özel Tasarım Buketler')">Özel Tasarım Buketler</button></li>
+            <li><button onclick="selectCategory('Romantik Buketler')">Romantik Buketler</button></li>
+            <li><button onclick="selectCategory('Premium Kutular')">Premium Kutular</button></li>
+            <li><button onclick="selectCategory('Diğer Tasarımlar')">Diğer Tasarımlar</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Bültene Katılın</h4>
+          <p style="font-size: 13px; margin-bottom: 12px;">Yeni koleksiyonlardan ve özel indirimlerden ilk siz haberdar olun.</p>
+          <form onsubmit="event.preventDefault(); showToast('Bülten aboneliğiniz başarıyla oluşturuldu!');" style="display:flex; gap:8px;">
+            <input type="email" placeholder="E-posta adresiniz" required style="flex:1; padding:10px 14px; border-radius:999px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); color:#fff; font-size:13px;" />
+            <button type="submit" style="background:var(--accent-pink); color:#23191b; font-weight:600; padding:10px 18px; border-radius:999px; font-size:13px;">Katıl</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Bubble Bloom. Tüm hakları saklıdır.</span>
+        <span>256-Bit SSL Güvenli Alışveriş</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SEPET DRAWER & MODALLAR -->
+  <div class="drawer-backdrop" id="backdrop" onclick="closeAllOverlays()"></div>
+
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Alışveriş Sepetim</h3>
+      <button class="close-btn" onclick="toggleCart(false)">×</button>
+    </div>
+    <div class="cart-shipping-bar" id="shippingBarText">
+      1.000 TL üzeri siparişlerde <strong>Ücretsiz Kargo!</strong>
+    </div>
+    <div class="cart-items" id="cartItemsContainer"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Toplam Tutar</span>
+        <span id="cartTotalAmount">0 TL</span>
+      </div>
+      <button class="btn-checkout" onclick="completeCheckout()">Siparişi Tamamla →</button>
+    </div>
+  </aside>
+
+  <!-- ARAMA MODALI -->
+  <div class="modal-box" id="searchModal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h3 style="font-family:var(--font-serif); font-size:26px;">Ürün Ara</h3>
+      <button onclick="closeAllOverlays()" style="font-size:24px;">×</button>
+    </div>
+    <input type="text" id="searchInput" class="form-control" placeholder="Buket, gül, kutu ara..." oninput="handleSearch(this.value)" />
+    <div id="searchResults" style="margin-top:14px; max-height:280px; overflow-y:auto;"></div>
+  </div>
+
+  <!-- HESABIM MODALI -->
+  <div class="modal-box" id="accountModal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h3 style="font-family:var(--font-serif); font-size:26px;">Hesabım</h3>
+      <button onclick="closeAllOverlays()" style="font-size:24px;">×</button>
+    </div>
+    <form onsubmit="event.preventDefault(); closeAllOverlays(); showToast('Hoş geldiniz! Giriş yapıldı.');">
+      <div class="form-group">
+        <label>E-Posta</label>
+        <input type="email" class="form-control" placeholder="ornek@email.com" required />
+      </div>
+      <div class="form-group">
+        <label>Şifre</label>
+        <input type="password" class="form-control" placeholder="••••••••" required />
+      </div>
+      <button type="submit" class="btn-checkout">Giriş Yap</button>
+    </form>
+  </div>
+
+  <!-- SAĞ ALT WHATSAPP BUTONU -->
+  <a href="https://wa.me/905551234567" target="_blank" rel="noopener" class="whatsapp-float">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    <div class="whatsapp-text">
+      <small>Bizimle</small>
+      <strong>İletişime Geçin</strong>
+    </div>
+  </a>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
